@@ -1,12 +1,12 @@
 export const translations = {
   fi: {
-    nav: { palvelut: 'Palvelut', miksi: 'Miksi me', yhteystiedot: 'Yhteystiedot', varaa: 'Varaa aika' },
+    nav: { palvelut: 'Palvelut', miksi: 'Miksi me', yhteystiedot: 'Yhteystiedot', varaa: 'Varaa huoltoaika', language: 'Kieli' },
     hero: {
       location: 'Herttoniemi · Helsinki',
       service: 'AUTOHUOLTO',
       tagline:
         'Autofit Herttoniemi huoltaa ja korjaa kaikki automerkit ammattitaidolla.\n\nMeillä on kokeneet mekaanikot ja autoalan insinööritaustainen työnjohtaja takaavat laadukkaan palvelun.',
-      whatsapp: 'Varaa WhatsApp',
+      whatsapp: 'Varaa huoltoaika',
       call: 'Soita meille',
       autofit: 'Autofit',
     },
@@ -26,6 +26,16 @@ export const translations = {
         email: 'Sähköposti'
       },
       whatsappLabel: 'Lähetä viesti WhatsApp'
+    },
+    privacy: {
+      title: 'Tietoa ajanvarauksen henkilötiedoista',
+      description: 'Kun jatkat ajanvaraukseen, siirryt Verstaani-palveluun, jossa henkilötietojasi käsitellään ajanvarauksen tekemistä varten.',
+      collected: 'Palvelussa voidaan pyytää esimerkiksi nimeä, puhelinnumeroa, sähköpostiosoitetta, ajoneuvon tietoja sekä huoltoon liittyviä lisätietoja.',
+      purpose: 'Tietoja käytetään ajanvarauksen käsittelyyn, huollon järjestämiseen ja sinuun yhteyden ottamiseen tarvittaessa. ASAP Autohuolto Oy toimii tietojen rekisterinpitäjänä ja Verstaani toimii ajanvarauspalvelun tarjoajana.',
+      rights: 'Tietoja käsitellään soveltuvan tietosuojalainsäädännön mukaisesti. Sinulla on oikeus pyytää tietojesi tarkastamista, korjaamista tai poistamista sekä vastustaa tai rajoittaa käsittelyä lain sallimissa rajoissa.',
+      heading: 'Tietosuojaseloste',
+      cancel: 'Peruuta',
+      continue: 'Jatka ajanvaraukseen',
     },
     sections: {
       services: {
@@ -54,6 +64,7 @@ export const translations = {
       s4: { title: 'Moottorin korjaus', desc: 'Moottori- ja voimansiirtoviat diagnosoidaan moderneilla laitteilla.' },
       s5: { title: 'Rengas- ja vannepalvelut', desc: 'Rengasvaihto, tasapainotus ja säilytys kaudenvaihdossa.' },
       s6: { title: 'Ilmastoinnin huolto', desc: 'Ilmastointijärjestelmän täyttö, huolto ja vuototestaus.' },
+      s7: { title: 'Diagnostiikka', desc: 'Luemme vikakoodit ja selvitamme ongelmien juurisyyt nopeasti ja tarkasti.' },
     },
     reasons: {
       r1: { title: 'Kaikki merkit', body: 'Huollamme kaikki automerkit – ei tarvetta merkkikorjaamolle.' },
@@ -63,13 +74,13 @@ export const translations = {
     },
   },
   en: {
-    nav: { palvelut: 'Services', miksi: 'Why us', yhteystiedot: 'Contact', varaa: 'Book' },
+    nav: { palvelut: 'Services', miksi: 'Why us', yhteystiedot: 'Contact', varaa: 'Book', language: 'Language' },
     hero: {
       location: 'Herttoniemi · Helsinki',
       service: 'CAR SERVICE',
       tagline:
         'Autofit Herttoniemi services and repairs all car makes with professional expertise.\n\nOur experienced mechanics and an engineering-trained service manager ensure top quality service.',
-      whatsapp: 'Book via WhatsApp',
+      whatsapp: 'Book service',
       call: 'Call us',
       autofit: 'Autofit',
     },
@@ -89,6 +100,16 @@ export const translations = {
           email: 'Email'
       },
       whatsappLabel: 'Send WhatsApp message'
+    },
+    privacy: {
+      title: 'Information about personal data in booking',
+      description: 'When you continue to booking, you will be taken to the Verstaani service, where your personal data is processed to make an appointment.',
+      collected: 'The service may request your name, phone number, email address, vehicle details and other information related to your service.',
+      purpose: 'The data is used to process your booking, arrange the service and contact you when necessary. ASAP Autohuolto Oy is the data controller and Verstaani is the booking service provider.',
+      rights: 'Your data is processed in accordance with applicable data protection law. You may request access to, correction or deletion of your data, and object to or restrict processing where permitted by law.',
+      heading: 'Privacy notice',
+      cancel: 'Cancel',
+      continue: 'Continue to booking',
     },
     sections: {
       services: {
@@ -117,6 +138,7 @@ export const translations = {
       s4: { title: 'Engine repair', desc: 'Engine and drivetrain faults diagnosed with modern equipment.' },
       s5: { title: 'Tire & wheel services', desc: 'Tire changes, balancing and seasonal storage.' },
       s6: { title: 'A/C service', desc: 'Air conditioning refill, maintenance and leak testing.' },
+      s7: { title: 'Diagnostics', desc: 'We read fault codes and identify the root cause of issues quickly and accurately.' },
     },
     reasons: {
       r1: { title: 'All makes', body: 'We service all car makes — no need for a brand dealer.' },

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, Mail, MapPin, Clock, ChevronRight, Wrench, Car, Shield, Star, MessageCircle } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "./components/ui/alert-dialog";
 import autofitLogo from "../imports/autofitlogo.svg";
 import lastImage from "../2.jpg";
 import heroImage from "../../hero2.png";
@@ -7,11 +8,13 @@ import takuImage from "../../taku.jpeg";
 import suomiImage from "../suomi.png";
 import { translations, getInitialLocale, Locale } from "../i18n";
 
+const BOOKING_URL = "https://varaa.verstaani.app/asap-autohuolto-oy/";
+
 const NAV_LINK_KEYS = [
   { key: "nav.palvelut", href: "#palvelut" },
   { key: "nav.miksi", href: "#miksi" },
   { key: "nav.yhteystiedot", href: "#yhteystiedot" },
-  { key: "nav.varaa", href: "https://wa.me/358404608554" },
+  { key: "nav.varaa", href: BOOKING_URL },
 ];
 
 const SERVICES = [
@@ -53,6 +56,8 @@ const CAR_BRANDS = [
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bookingNoticeOpen, setBookingNoticeOpen] = useState(false);
+  const [privacyNoticeOpen, setPrivacyNoticeOpen] = useState(false);
   const [badgeVisible, setBadgeVisible] = useState(false);
   const badgeRef = useRef<HTMLDivElement | null>(null);
 
@@ -85,6 +90,16 @@ export default function App() {
   };
 
   const navLinks = NAV_LINK_KEYS.map((n) => ({ label: t(n.key), href: n.href }));
+
+  const handleBookingClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setBookingNoticeOpen(true);
+  };
+
+  const continueToBooking = () => {
+    setBookingNoticeOpen(false);
+    window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <div
@@ -133,7 +148,6 @@ export default function App() {
           {/* Right: suomi image + mobile toggle */}
           <div className="flex items-center gap-3">
             <img src={suomiImage} alt="Suomi" className="h-10 md:h-12 w-auto object-contain" />
-
             {/* Mobile toggle */}
             <button
               className="md:hidden text-white"
@@ -152,13 +166,15 @@ export default function App() {
               <a
                 key={l.label}
                 href={l.href}
+                onClick={l.href === BOOKING_URL ? handleBookingClick : undefined}
                 className="text-white hover:text-white/70 text-sm font-medium tracking-wide transition-colors"
               >
                 {l.label}
               </a>
             ))}
             <a
-              href="https://wa.me/358404608554"
+              href="https://varaa.verstaani.app/asap-autohuolto-oy/"
+              onClick={handleBookingClick}
               target="_blank"
               rel="noopener noreferrer"
               className="ml-auto text-white hover:text-white/70 text-sm font-semibold tracking-wide transition-colors"
@@ -192,21 +208,28 @@ export default function App() {
                 key={l.label}
                 href={l.href}
                 className="block text-white/80 hover:text-white font-medium py-1"
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false);
+                  if (l.href === BOOKING_URL) handleBookingClick(event);
+                }}
               >
                 {l.label}
               </a>
             ))}
             <a
-              href="https://wa.me/358404608554"
+              href="https://varaa.verstaani.app/asap-autohuolto-oy/"
               className="block bg-[#da2128] text-white text-center py-3 font-semibold tracking-wide mt-2"
-              onClick={() => setMenuOpen(false)}
+              onClick={(event) => {
+                setMenuOpen(false);
+                handleBookingClick(event);
+              }}
               target="_blank"
               rel="noopener noreferrer"
             >
               {t('nav.varaa')}
             </a>
             <div className="flex gap-2 mt-2">
+              <span className="self-center text-xs font-semibold text-white/60">{t('nav.language')}:</span>
               <button
                 className={`px-3 py-2 rounded ${lang === 'fi' ? 'bg-[#da2128] text-white' : 'bg-white/90 text-black'}`}
                 onClick={() => setLang('fi')}
@@ -271,7 +294,8 @@ export default function App() {
 
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://wa.me/358404608554"
+                href="https://varaa.verstaani.app/asap-autohuolto-oy/"
+                onClick={handleBookingClick}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#da2128] hover:bg-[#b81a20] text-white px-7 py-4 font-semibold tracking-wide transition-colors"
@@ -392,7 +416,8 @@ export default function App() {
             </div>
             <div className="hidden md:block ml-auto mt-auto">
               <a
-                href="https://wa.me/358404608554"
+                href="https://varaa.verstaani.app/asap-autohuolto-oy/"
+                onClick={handleBookingClick}
                 className="flex items-center gap-2 text-[#da2128] font-semibold hover:gap-4 transition-all"
               >
                 {t('nav.varaa')} <ChevronRight className="w-5 h-5" />
@@ -593,7 +618,7 @@ export default function App() {
               <div className="bg-[#111010]">
                 <iframe
                   className="w-full h-96"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1982.5024296083775!2d25.0498146768317!3d60.20551697505041!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4692092305d267d9%3A0x7bd28cea431cd2fb!2sASAP%20Autohuolto%20AUTOFIT!5e0!3m2!1sen!2sfi!4v1783368963154!5m2!1sen!2sfi"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1982.5025625556668!2d25.049803776831684!3d60.20551477505038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46920969f4e6d5bb%3A0x7448c372750c39fa!2sAutofit%20herttoniemi%20%2F%20ASAP%20Autohuolto%20Oy!5e0!3m2!1sen!2sfi!4v1787390773426!5m2!1sen!2sfi"
                   style={{ border: 0 }}
                   allowFullScreen={true}
                   loading="lazy"
@@ -620,18 +645,29 @@ export default function App() {
             </span>
           </div>
           <p className="text-black text-xs text-center">
-            © {new Date().getFullYear()} ASAP Autohuolto. Kaikki oikeudet pidätetään.
+            © {new Date().getFullYear()} ASAP Autohuolto. {lang === 'fi' ? 'Kaikki oikeudet pidätetään.' : 'All rights reserved.'}
           </p>
           <div className="flex gap-6">
             {navLinks.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
+                onClick={l.href === BOOKING_URL ? handleBookingClick : undefined}
                 className="text-black hover:text-black/70 text-xs transition-colors"
               >
                 {l.label}
               </a>
             ))}
+            <a
+              href="#tietosuoja"
+              onClick={(event) => {
+                event.preventDefault();
+                setPrivacyNoticeOpen(true);
+              }}
+              className="text-black hover:text-black/70 text-xs transition-colors"
+            >
+              {t('privacy.heading')}
+            </a>
           </div>
         </div>
       </footer>
@@ -652,6 +688,51 @@ export default function App() {
           <p className="text-sm font-semibold text-white">Lähetä viesti</p>
         </div>
       </a>
+
+      <AlertDialog open={bookingNoticeOpen} onOpenChange={setBookingNoticeOpen}>
+        <AlertDialogContent className="border-[#da2128]/30 bg-[#1a1210] text-white sm:max-w-xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="pr-6 text-left text-2xl text-white" style={{ fontFamily: "'Roboto Slab', serif" }}>
+              {t('privacy.title')}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3 text-left text-white/75">
+              <span className="block">{t('privacy.description')}</span>
+              <span className="block">{t('privacy.collected')}</span>
+              <span className="block">{t('privacy.purpose')}</span>
+              <span className="block">{t('privacy.rights')}</span>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white">
+              {t('privacy.cancel')}
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={continueToBooking} className="bg-[#da2128] text-white hover:bg-[#b81a20]">
+              {t('privacy.continue')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={privacyNoticeOpen} onOpenChange={setPrivacyNoticeOpen}>
+        <AlertDialogContent className="border-[#da2128]/30 bg-[#1a1210] text-white sm:max-w-xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="pr-6 text-left text-2xl text-white" style={{ fontFamily: "'Roboto Slab', serif" }}>
+              {t('privacy.heading')}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-3 text-left text-white/75">
+              <span className="block">{t('privacy.description')}</span>
+              <span className="block">{t('privacy.collected')}</span>
+              <span className="block">{t('privacy.purpose')}</span>
+              <span className="block">{t('privacy.rights')}</span>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white">
+              {t('privacy.cancel')}
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
